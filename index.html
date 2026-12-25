@@ -318,6 +318,53 @@ html{scroll-padding-top:74px}
   *,*::before,*::after{transition-duration:.001ms!important;animation-duration:.001ms!important}
 }
 
+
+/* ---- phone nav: the four links get their own row ---- */
+@media(max-width:860px){
+  .hero nav,.navbar nav{flex-wrap:wrap;row-gap:13px}
+  .hero nav .menu,.navbar .menu{display:flex;order:3;width:100%;justify-content:space-between;gap:8px;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;line-height:1}
+  .hero nav .menu a,.navbar .menu a{opacity:.9;white-space:nowrap}
+  .navbar{height:auto;padding:11px 22px}
+  html{scroll-padding-top:114px}
+}
+
+/* ---- contact: rhythm, underlines, chips, one filled action ---- */
+.contact .tag{display:inline-block}
+.contact h2{margin:14px 0 0}
+.contact .intro{margin:14px 0 0;color:var(--mut)}
+
+.cform{max-width:520px;margin:36px auto 0;text-align:left;display:grid;gap:26px}
+.cform .frow{display:grid;gap:0}
+.cform label,.chips .clabel{display:block;margin:0 0 2px;font-family:Manrope,system-ui,sans-serif;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(38,51,44,.52)}
+.cform label .opt{font-weight:500;letter-spacing:.08em;text-transform:none;opacity:.8}
+.cform input[type=text],.cform input[type=email],.cform input[type=tel],.cform textarea{width:100%;box-sizing:border-box;-webkit-appearance:none;appearance:none;border:0;border-bottom:1px solid rgba(38,51,44,.22);border-radius:0;background:transparent;padding:14px 0 12px;font-family:Manrope,system-ui,sans-serif;font-size:16px;line-height:1.4;color:var(--euc);transition:border-bottom-color .28s ease}
+.cform textarea{min-height:96px;resize:none}
+.cform input:focus,.cform textarea:focus{outline:none;box-shadow:none;border-bottom-color:var(--ochre)}
+.cform input::placeholder,.cform textarea::placeholder{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;color:rgba(38,51,44,.34);opacity:1}
+
+.chips{margin:0}
+.chips .clabel{margin:0 0 12px}
+.chiprow{display:flex;flex-wrap:wrap;gap:8px}
+.chiprow input{position:absolute;width:1px;height:1px;opacity:0;margin:0;pointer-events:none}
+.chiprow label{display:inline-block;margin:0;padding:9px 14px;border:1px solid rgba(38,51,44,.28);border-radius:3px;background:transparent;color:var(--euc);font-family:Manrope,system-ui,sans-serif;font-size:10.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background-color .24s ease,color .24s ease,border-color .24s ease}
+.chiprow input:checked + label{background:var(--ochre);border-color:var(--ochre);color:var(--shell)}
+.chiprow input:focus-visible + label{outline:1px solid var(--ochre);outline-offset:2px}
+@media(max-width:600px){
+  .chiprow label{flex:1 1 calc(50% - 4px);text-align:center}
+  .qcontact a:first-child{flex:0 0 100%}
+  .qcontact .dot:first-of-type{display:none}
+}
+
+.cform .actions{margin-top:12px;text-align:center}
+.cform .actions .btn{display:flex;width:100%}
+.cform .qlink{display:inline-block;margin:16px auto 0;background:none;border:0;border-bottom:1px solid transparent;padding:0 0 3px;font-family:Manrope,system-ui,sans-serif;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(38,51,44,.7);cursor:pointer;transition:color .22s,border-color .22s}
+.cform .qlink:hover,.cform .qlink:focus-visible{color:var(--euc);border-bottom-color:var(--ochre);outline:none}
+
+.qcontact{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:8px 10px;margin:44px auto 0;max-width:520px;font-family:Manrope,system-ui,sans-serif;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;line-height:1.2}
+.qcontact a{color:rgba(38,51,44,.62);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px;transition:color .22s,border-color .22s}
+.qcontact a:hover,.qcontact a:focus-visible{color:var(--euc);border-bottom-color:var(--ochre);outline:none}
+.qcontact .dot{color:rgba(38,51,44,.28)}
+
 </style>
 </head>
 <body>
@@ -418,12 +465,28 @@ html{scroll-padding-top:74px}
   <div class="wrap">
     <div class="contact">
       <span class="tag" style="color:var(--terra)">Contact</span>
-      <h2 class="serif" style="margin-top:12px">Let's create something unique</h2>
-      <p>Tell me about your space and I'll get back to you.</p>
-      <div class="cta" style="justify-content:center">
-        <a href="mailto:sonia@sonia-audoly.com" class="btn pri">sonia@sonia-audoly.com</a>
-        <a href="tel:+61407118375" class="btn out">(+61) 407 118 375</a>
-      </div>
+      <h2 class="serif">Let's create something unique</h2>
+      <p class="intro">Tell me about your space and I'll get back to you.</p>
+      <form class="cform" id="cform" novalidate>
+        <div class="frow"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" placeholder="Your name" required></div>
+        <div class="frow"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required></div>
+        <div class="frow"><label for="f-phone">Phone <span class="opt">optional</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+61 400 000 000"></div>
+        <div class="chips" role="radiogroup" aria-labelledby="needl">
+          <span class="clabel" id="needl">What you need</span>
+          <div class="chiprow">
+            <input type="radio" id="need-colours" name="need" value="Colours"><label for="need-colours">Colours</label>
+            <input type="radio" id="need-design" name="need" value="Design"><label for="need-design">Design</label>
+            <input type="radio" id="need-mentoring" name="need" value="Mentoring"><label for="need-mentoring">Mentoring</label>
+            <input type="radio" id="need-unsure" name="need" value="Not sure yet"><label for="need-unsure">Not sure yet</label>
+          </div>
+        </div>
+        <div class="frow"><label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="3" placeholder="A few lines about the project."></textarea></div>
+        <div class="actions">
+          <button type="button" class="btn pri" id="sendWa">Send on WhatsApp</button>
+          <button type="button" class="qlink" id="sendMail">Send by email</button>
+        </div>
+      </form>
+      <p class="qcontact"><a href="mailto:sonia@sonia-audoly.com">sonia@sonia-audoly.com</a><span class="dot" aria-hidden="true">·</span><a href="tel:+61407118375">(+61) 407 118 375</a><span class="dot" aria-hidden="true">·</span><a href="https://wa.me/61407118375?text=Hi%20Sonia%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">WhatsApp</a></p>
     </div>
   </div>
 </section>
@@ -432,7 +495,7 @@ html{scroll-padding-top:74px}
   <div class="wrap fin">
     <div><b style="font-size:18px" class="serif">Sonia Audoly</b><br>Colours · Design · Mentoring<br>Sydney, Australia</div>
     <div><a href="#services">Services</a><br><a href="#about">About</a><br><a href="#contact">Contact</a></div>
-    <div><a href="https://open.spotify.com/show/2p5K5VxaixyH4SXDKa8mgf">archiTALK podcast</a><br><a href="mailto:sonia@sonia-audoly.com">Email</a></div>
+    <div><a href="https://open.spotify.com/show/2p5K5VxaixyH4SXDKa8mgf">archiTALK podcast</a><br><a href="mailto:sonia@sonia-audoly.com">Email</a><br><a href="https://wa.me/61407118375">WhatsApp</a></div>
   </div>
   <div class="big">Sonia</div>
 </footer>
@@ -742,6 +805,50 @@ html{scroll-padding-top:74px}
   }
   /* if the observer never reports, nothing stays hidden */
   setTimeout(function(){ if (!fired) targets.forEach(reveal); }, 1600);
+})();
+</script>
+
+<script>
+(function(){
+  var f = document.getElementById('cform');
+  if (!f) return;
+  var WA = 'https://wa.me/61407118375';
+  var MAIL = 'sonia@sonia-audoly.com';
+  function val(id){ var e = document.getElementById(id); return e ? e.value.trim() : ''; }
+  function need(){
+    var r = f.querySelector('input[name="need"]:checked');
+    return r ? r.value : 'Not sure yet';
+  }
+  function body(){
+    var lines = ["Hi Sonia, I'd like to talk about a project.", ''];
+    lines.push('Name: ' + val('f-name'));
+    lines.push('Email: ' + val('f-email'));
+    if (val('f-phone')) lines.push('Phone: ' + val('f-phone'));
+    lines.push('Looking for: ' + need());
+    var m = val('f-msg');
+    if (m) { lines.push(''); lines.push(m); }
+    return lines.join('\n');
+  }
+  function valid(){
+    if (!f.checkValidity()) { f.reportValidity(); return false; }
+    return true;
+  }
+  document.getElementById('sendWa').addEventListener('click', function(){
+    if (!valid()) return;
+    window.open(WA + '?text=' + encodeURIComponent(body()), '_blank', 'noopener');
+  });
+  var go = document.createElement('a');
+  go.id = 'mailGo';
+  go.hidden = true;
+  go.rel = 'noopener';
+  document.body.appendChild(go);
+  document.getElementById('sendMail').addEventListener('click', function(){
+    if (!valid()) return;
+    var n = val('f-name');
+    var subject = 'Project enquiry' + (n ? ' from ' + n : '');
+    go.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body());
+    go.click();
+  });
 })();
 </script>
 </body>
